@@ -1,0 +1,19 @@
+services:
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: rustfs
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+    environment:
+      RUSTFS_ACCESS_KEY: admin
+      RUSTFS_SECRET_KEY: password123
+
+    volumes:
+      - rustfs-data:/data
+
+    command: server /data --console-address ":9001"
+
+volumes:
+  rustfs-data:
